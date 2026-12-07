@@ -2,6 +2,10 @@
 
 # Laravel Go Admin
 
+[![Release](https://img.shields.io/github/v/release/jeffersongoncalves/laravel-go-admin?style=flat-square)](https://github.com/jeffersongoncalves/laravel-go-admin/releases)
+[![Tests](https://img.shields.io/github/actions/workflow/status/jeffersongoncalves/laravel-go-admin/tests.yml?branch=main&label=tests&style=flat-square)](https://github.com/jeffersongoncalves/laravel-go-admin/actions/workflows/tests.yml)
+[![License](https://img.shields.io/github/license/jeffersongoncalves/laravel-go-admin?style=flat-square)](LICENSE.md)
+
 A ready-made `Admin` model for [Laravel for Go](https://go.laravel.com): the `admins` table the jeffersongoncalves starter kits share, an admin login that lives beside the app's user session, a users provider for admin-only apps and a cached admin count kept fresh on create and delete.
 
 Go port of [jeffersongoncalves/laravel-admin](https://github.com/jeffersongoncalves/laravel-admin).

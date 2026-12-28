@@ -8,6 +8,7 @@ import (
 	"context"
 	"crypto/sha256"
 	"encoding/hex"
+	"strconv"
 	"time"
 
 	laravel "go.laravel.com"
@@ -73,7 +74,23 @@ func Active() *model.Builder[Admin] { return model.Query[Admin]().WhereEq("statu
 func (a *Admin) IsActive() bool { return a.Status }
 
 // HasVerifiedEmail reports whether the email is verified.
-func (a *Admin) HasVerifiedEmail() bool { return a.EmailVerifiedAt != nil }
+func (a Admin) HasVerifiedEmail() bool { return a.EmailVerifiedAt != nil }
+
+// EmailForVerification, AuthIdentifier, AuthPassword and AuthRememberToken make Admin an
+// auth.Authenticatable and auth.MustVerifyEmail (value receivers: pointers don't satisfy them).
+func (a Admin) EmailForVerification() string { return a.Email }
+
+// AuthIdentifier keeps fmt.Sprint(ID), so existing sessions and remember cookies still match.
+func (a Admin) AuthIdentifier() string { return strconv.FormatInt(a.ID, 10) }
+
+func (a Admin) AuthPassword() string { return a.Password }
+
+func (a Admin) AuthRememberToken() string {
+	if a.RememberToken == nil {
+		return ""
+	}
+	return *a.RememberToken
+}
 
 // MarkEmailAsVerified stores the verification time.
 func (a *Admin) MarkEmailAsVerified(ctx context.Context) error {
